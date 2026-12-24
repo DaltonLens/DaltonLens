@@ -155,9 +155,7 @@ void GLShader::initialize(const char* glslVersionString, const char* vertexShade
     glAttachShader(_glHandles.shaderHandle, _glHandles.vertHandle);
     glAttachShader(_glHandles.shaderHandle, _glHandles.fragHandle);
     glBindAttribLocation(_glHandles.shaderHandle, (GLuint)Attribute::VertexPos,    "Position");
-    glBindAttribLocation(_glHandles.shaderHandle, (GLuint)Attribute::VertexNormal, "Normal");
     glBindAttribLocation(_glHandles.shaderHandle, (GLuint)Attribute::VertexUV,     "UV");
-    glBindAttribLocation(_glHandles.shaderHandle, (GLuint)Attribute::VertexColor,  "Color");
     glLinkProgram(_glHandles.shaderHandle);
     gl_checkProgram(_glHandles.shaderHandle, "shader program", glslVersionString);
 

@@ -43,6 +43,10 @@ void DisplayLinkTimer::setCallback (const std::function<void(void)>& callback)
     dl_assert (false, "not implemented");
 }
 
+void DisplayLinkTimer::stop ()
+{
+}
+
 } // dl
 
 namespace dl

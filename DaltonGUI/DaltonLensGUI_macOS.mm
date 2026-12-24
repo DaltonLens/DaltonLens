@@ -41,6 +41,7 @@
 
 - (void)shutdown
 {
+    _dlTimer.stop();
     _dlGui.shutdown();
 }
 

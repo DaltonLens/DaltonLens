@@ -355,7 +355,12 @@ bool DaltonLensGUI::initialize ()
     glfwWindowHint(GLFW_VISIBLE, true);
     
     glfwMakeContextCurrent(impl->mainContextWindow);
-    
+
+    // On macOS, Cocoa needs to process initial events so that NSScreen gets
+    // associated with monitors. Without this, glfwGetMonitorWorkarea and
+    // glfwGetMonitorContentScale fail with "Cannot query ... without screen".
+    glfwPollEvents();
+
     // Initialize OpenGL loader
     // bool err = glewInit() != GLEW_OK;
     bool err = gl3wInit() != 0;

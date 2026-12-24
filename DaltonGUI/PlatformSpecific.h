@@ -47,7 +47,8 @@ public:
     ~DisplayLinkTimer ();
     
     void setCallback (const std::function<void(void)>& callback);
-    
+    void stop ();
+
 private:
     struct Impl;
     friend struct Impl;
