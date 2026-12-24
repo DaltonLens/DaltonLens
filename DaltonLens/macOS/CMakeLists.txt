@@ -35,7 +35,7 @@ if(EXISTS ${ICON_SOURCE})
 endif()
 
 # Copy menu bar icon as a resource
-set(MENUBAR_ICON "${CMAKE_SOURCE_DIR}/DaltonLens/macOS/Assets.xcassets/DaltonLensIcon_32x32@1x.png")
+set(MENUBAR_ICON "${CMAKE_CURRENT_SOURCE_DIR}/DaltonLensIcon_32x32.png")
 if(EXISTS ${MENUBAR_ICON})
     add_custom_command(TARGET DaltonLens POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_BUNDLE_CONTENT_DIR:DaltonLens>/Resources"

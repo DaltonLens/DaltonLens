@@ -1,5 +1,4 @@
 [![CMake Build and Test](https://github.com/DaltonLens/DaltonLens/actions/workflows/cmake_build_and_test.yml/badge.svg)](https://github.com/DaltonLens/DaltonLens/actions/workflows/cmake_build_and_test.yml)
-[![Xcode - Build](https://github.com/DaltonLens/DaltonLens/actions/workflows/xcode.yml/badge.svg)](https://github.com/DaltonLens/DaltonLens/actions/workflows/xcode.yml)
 
 # DaltonLens
 
@@ -24,7 +23,9 @@ It is part of the [daltonlens.org](https://daltonlens.org) project.
 * Windows / Linux: download the Windows installer or the Linux amd64 binary [from the release section](https://github.com/DaltonLens/DaltonLens/releases).
 * macOS: the app is available in the [mac app store](https://apps.apple.com/us/app/dalton-lens/id1222737651).
 
-Then you will see a menu tray icon showing that the program is running.
+### Using DaltonLens
+
+Once DaltonLens is started you will see a menu tray icon showing that the program is running.
 * You can select the `Grab Screen Region` menu item there, but the recommend way is to use the global shortcut `Ctrl+Alt+Cmd/Win+Space` to activate it and get an overlay showing color information about the pixel under the mouse pointer.
 * Then `q` or `escape` to exit the pointer overlay, or click and drag over a region to select it. You can also hit `Space` to automatically select the window under the cursor.
 * Once in the image viewer window you can click on a pixel to highlight similar colors in the image.
@@ -43,7 +44,7 @@ Then you will see a menu tray icon showing that the program is running.
 
 ## Supported platforms
 
-* macOS: Mojave (10.14) and newer are supported (including Apple Silicon)
+* macOS: Ventura (13.0) and newer are supported, on both Intel and Apple Silicon
 * Windows: only tested on Windows 10, but anything more recent than Windows 8.1 should work
 * Linux: only tested on Ubuntu 20.04, but should work on any distribution that has gtk3 and libappindicator3.
 
@@ -51,9 +52,15 @@ Then you will see a menu tray icon showing that the program is running.
 
 ### Building on macOS
 
-Open DaltonLens/macOS/DaltonLens.xcodeproj in Xcode. There are precompiled binaries for the dependencies, so it should just build.
+You will need `cmake`, `ninja` and the Xcode command line tools installed.
 
-To rebuild the dependencies (glfw and clip, even though only glfw is actually used), run the `deps/update_dependencies_prebuilt_binaries.sh` script. You will need `cmake` and the Xcode command line tools installed.
+```bash
+cmake -G Ninja -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target glfw-deps clip-deps
+cmake --build build
+```
+
+The app will be in `build/DaltonLens/macOS/DaltonLens.app`.
 
 ### Building on Linux
 

@@ -147,7 +147,7 @@ add_subdirectory(Dalton)
 add_subdirectory(DaltonGUI)
 
 if (APPLE)
-  add_subdirectory(DaltonLens/macOS-cmake)
+  add_subdirectory(DaltonLens/macOS)
 else()
   add_subdirectory(DaltonLens/other)
 endif()
