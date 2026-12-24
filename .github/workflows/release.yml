@@ -17,11 +17,12 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     strategy:
+      fail-fast: false
       matrix:        
+        # The macOS app is built and signed locally, see docs/macos-release.md.
         include:
           - os: ubuntu-latest
           - os: windows-latest
-          # - os: macos-latest
       
     steps:
       - name: Checkout
@@ -48,6 +49,10 @@ jobs:
         if: matrix.os == 'windows-latest'
         uses: ilammy/msvc-dev-cmd@v1
 
+      - name: <Windows> Install NSIS
+        if: matrix.os == 'windows-latest'
+        run: choco install nsis -y --no-progress
+
       - name: Configure CMake
         run: cmake -G Ninja -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
 
@@ -65,9 +70,9 @@ jobs:
       - name: Archive the generate package
         uses: actions/upload-artifact@v4
         with:
-          name: Packages for DaltonLens
+          # Each job needs its own name, upload-artifact v4 does not merge them.
+          name: DaltonLens for ${{ runner.os }}
           path: |
             build/*.tar.gz
             build/*.zip
             build/*-win64.exe
-            build/*.dmg

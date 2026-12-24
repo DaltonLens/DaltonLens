@@ -20,8 +20,39 @@ It is part of the [daltonlens.org](https://daltonlens.org) project.
 
 ## Getting started
 
-* Windows / Linux: download the Windows installer or the Linux amd64 binary [from the release section](https://github.com/DaltonLens/DaltonLens/releases).
-* macOS: the app is available in the [mac app store](https://apps.apple.com/us/app/dalton-lens/id1222737651).
+### Installing on macOS
+
+The easiest way is to use [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask daltonlens/tap/daltonlens
+```
+
+To update it later, run `brew upgrade --cask daltonlens` and restart DaltonLens.
+
+If you still have the old version from the Mac App Store, delete it first. DaltonLens is not available there anymore.
+
+#### Manual installation
+
+1. Download `DaltonLens-macOS.zip` [from the release section](https://github.com/DaltonLens/DaltonLens/releases), open it, and move `DaltonLens.app` to `/Applications`.
+2. Open DaltonLens. macOS blocks it the first time, since the app is signed but not notarized by Apple, which requires a paid developer account.
+3. Go to `System Settings > Privacy & Security`, scroll down to `Security` and click `Open Anyway`.
+
+Instead of the last two steps, you can also run this command. It tells macOS to skip its check for this copy of the app, so [verify the signature](docs/macos-release.md#verifying-a-download) first:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/DaltonLens.app
+```
+
+This has to be done again for each new version. Homebrew takes care of it for you, after checking the signature.
+
+#### Screen Recording permission
+
+DaltonLens needs it to capture the screen. macOS asks for it the first time you grab a region, and you can enable it in `System Settings > Privacy & Security > Screen Recording`.
+
+### Installing on Windows and Linux
+
+Download the Windows installer or the Linux amd64 binary [from the release section](https://github.com/DaltonLens/DaltonLens/releases).
 
 ### Using DaltonLens
 
@@ -52,6 +83,8 @@ Once DaltonLens is started you will see a menu tray icon showing that the progra
 
 ### Building on macOS
 
+See [docs/macos-release.md](docs/macos-release.md) to sign the app, or to verify the signature of a downloaded one.
+
 You will need `cmake`, `ninja` and the Xcode command line tools installed.
 
 ```bash
@@ -72,6 +105,10 @@ Here the apt-get command line tested with Kubuntu 20.04:
 ### Building on Windows
 
 Run cmake with the Visual Studio Express or Ninja generator.
+
+### Releasing a new version
+
+See [docs/releasing.md](docs/releasing.md).
 
 ### Dependencies
 
