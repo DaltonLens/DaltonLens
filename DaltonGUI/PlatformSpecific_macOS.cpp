@@ -13,9 +13,6 @@
 #import <Carbon/Carbon.h>
 #import <GLKit/GLKit.h>
 
-#import "MASShortcut.h"
-#import "MASShortcutMonitor.h"
-
 #include <GLFW/glfw3.h>
 #define GLFW_EXPOSE_NATIVE_COCOA 1
 #include <GLFW/glfw3native.h>
@@ -72,6 +69,18 @@ struct KeyboardMonitor::Impl
 {
     std::function<void(bool)> ctrlAltCmdFlagsCallback = nullptr;
     std::function<void(void)> ctrlAltCmdSpaceCallback = nullptr;
+
+    EventHandlerRef hotKeyHandler = nullptr;
+    EventHotKeyRef ctrlAltCmdSpaceHotKey = nullptr;
+
+    static OSStatus onHotKeyPressed (EventHandlerCallRef, EventRef, void* userData)
+    {
+        // There is only one hot key, so no need to check which one it is.
+        auto* that = reinterpret_cast<Impl*>(userData);
+        if (that->ctrlAltCmdSpaceCallback)
+            that->ctrlAltCmdSpaceCallback ();
+        return noErr;
+    }
 };
 
 KeyboardMonitor::KeyboardMonitor ()
@@ -79,7 +88,13 @@ KeyboardMonitor::KeyboardMonitor ()
 {
 }
 
-KeyboardMonitor::~KeyboardMonitor () = default;
+KeyboardMonitor::~KeyboardMonitor ()
+{
+    if (impl->ctrlAltCmdSpaceHotKey)
+        UnregisterEventHotKey (impl->ctrlAltCmdSpaceHotKey);
+    if (impl->hotKeyHandler)
+        RemoveEventHandler (impl->hotKeyHandler);
+}
 
 // Bool to know if pressed or released.
 void KeyboardMonitor::setKeyboardCtrlAltCmdFlagsCallback (const std::function<void(bool)>& callback)
@@ -108,12 +123,23 @@ void KeyboardMonitor::setKeyboardCtrlAltCmdFlagsCallback (const std::function<vo
 
 void KeyboardMonitor::setKeyboardCtrlAltCmdSpaceCallback (const std::function<void(void)>& callback)
 {
-    NSUInteger cmdControlAlt = NSEventModifierFlagCommand | NSEventModifierFlagControl | NSEventModifierFlagOption;
-    MASShortcut* shortcut = [MASShortcut shortcutWithKeyCode:kVK_Space modifierFlags:cmdControlAlt];
-    
-    [MASShortcutMonitor.sharedMonitor registerShortcut:shortcut withAction:[=]() {
-        callback ();
-    }];
+    impl->ctrlAltCmdSpaceCallback = callback;
+
+    if (impl->ctrlAltCmdSpaceHotKey)
+        return;
+
+    // Carbon is old, but it is still the only API for global shortcuts that does not
+    // require the Accessibility permission.
+    if (!impl->hotKeyHandler)
+    {
+        const EventTypeSpec hotKeyPressed = { kEventClassKeyboard, kEventHotKeyPressed };
+        InstallEventHandler (GetEventDispatcherTarget(), &Impl::onHotKeyPressed, 1, &hotKeyPressed, impl.get(), &impl->hotKeyHandler);
+    }
+
+    const EventHotKeyID hotKeyId = { 'DLns', 1 };
+    const OSStatus status = RegisterEventHotKey (kVK_Space, cmdKey | controlKey | optionKey, hotKeyId, GetEventDispatcherTarget(), 0, &impl->ctrlAltCmdSpaceHotKey);
+    if (status != noErr)
+        fprintf (stderr, "Could not register the global shortcut (error %d)\n", (int)status);
 }
 
 void KeyboardMonitor::runOnce ()
