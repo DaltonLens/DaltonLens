@@ -417,6 +417,13 @@ void setWindowFlagsToAlwaysShowOnActiveDesktop(GLFWwindow* window)
                                    | NSWindowCollectionBehaviorMoveToActiveSpace);
 }
 
+void disableWindowAnimations(GLFWwindow* window)
+{
+    NSWindow* nsWindow = (NSWindow*)glfwGetCocoaWindow(window);
+    dl_assert (nsWindow, "Not working?");
+    nsWindow.animationBehavior = NSWindowAnimationBehaviorNone;
+}
+
 void openURLInBrowser(const char* url)
 {
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:[NSString stringWithUTF8String:url]]];

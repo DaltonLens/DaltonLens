@@ -73,6 +73,9 @@ public:
     FrameInfo beginFrame ();
     void endFrame ();
 
+    // Finish the frame of a window that just got hidden.
+    void endFrameAfterHiding ();
+
     void enableContexts ();
     void disableContexts ();
 

@@ -76,6 +76,10 @@ private:
 
 void setWindowFlagsToAlwaysShowOnActiveDesktop(GLFWwindow* window);
 
+// Show and hide the window instantly, without the effects of the window manager.
+// Only does something on macOS.
+void disableWindowAnimations(GLFWwindow* window);
+
 void openURLInBrowser(const char* url);
 
 void getVersionAndBuildNumber(std::string& version, std::string& build);

@@ -181,6 +181,10 @@ bool GrabScreenAreaWindow::initialize (GLFWwindow* parentContext)
     
     setWindowFlagsToAlwaysShowOnActiveDesktop(impl->imguiGlfwWindow.glfwWindow());
 
+    // The overlay shows a copy of the screen, so it has to appear in place. Otherwise
+    // macOS makes it grow from a smaller size.
+    disableWindowAnimations(impl->imguiGlfwWindow.glfwWindow());
+
     // Restore the default settings.
     glfwWindowHint(GLFW_DECORATED, true);
     // glfwWindowHint(GLFW_TRANSPARENT_FRAMEBUFFER, 0);
@@ -215,7 +219,7 @@ void GrabScreenAreaWindow::runOnce ()
     if (ImGui::IsKeyPressed(GLFW_KEY_Q) || ImGui::IsKeyPressed(GLFW_KEY_ESCAPE) || lostFocus)
     {
         impl->finishGrabbing ();
-        impl->imguiGlfwWindow.endFrame();
+        impl->imguiGlfwWindow.endFrameAfterHiding();
         return;
     }
 
@@ -232,7 +236,7 @@ void GrabScreenAreaWindow::runOnce ()
     if (ImGui::IsKeyReleased(GLFW_KEY_SPACE))
     {
         impl->finishGrabbing ();
-        impl->imguiGlfwWindow.endFrame();
+        impl->imguiGlfwWindow.endFrameAfterHiding();
         return;
     }
     
@@ -250,7 +254,7 @@ void GrabScreenAreaWindow::runOnce ()
         if (impl->currentState == Impl::State::MouseDragging)
         {
             impl->finishGrabbing ();
-            impl->imguiGlfwWindow.endFrame();
+            impl->imguiGlfwWindow.endFrameAfterHiding();
             return;
         }
     }

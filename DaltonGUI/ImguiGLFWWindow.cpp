@@ -38,6 +38,9 @@ namespace dl
 {
 struct ImguiGLFWWindow::Impl
 {
+    // Only used on macOS, see setEnabled.
+    int numFramesBeforeOpaque = 0;
+
     ImGuiContext* imGuiContext = nullptr;
 
     GLFWwindow* window = nullptr;
@@ -152,6 +155,14 @@ void ImguiGLFWWindow::setEnabled (bool enabled)
     if (impl->enabled)
     {
         glfwSetWindowShouldClose(impl->window, false);
+#if PLATFORM_MACOS
+        // The frames rendered while a window is hidden might not reach the screen,
+        // and it would then show up black. So keep it invisible until it has
+        // rendered some frames. Not 0 as macOS could consider it as occluded.
+        glfwSetWindowOpacity(impl->window, 0.01f);
+        impl->numFramesBeforeOpaque = 2;
+#endif
+
         dl_dbg("Calling glfwShowWindow and bringToFront");
         glfwShowWindow(impl->window);
         
@@ -518,7 +529,21 @@ void ImguiGLFWWindow::endFrame ()
 
     glfwSwapBuffers(impl->window);
 
+    if (impl->numFramesBeforeOpaque > 0)
+    {
+        --impl->numFramesBeforeOpaque;
+        if (impl->numFramesBeforeOpaque == 0)
+            glfwSetWindowOpacity(impl->window, 1.f);
+    }
+
     // would be safer to call disableContexts now?
+}
+
+void ImguiGLFWWindow::endFrameAfterHiding ()
+{
+    // The window might still be on screen for a short time, so rendering an
+    // empty frame would create a black flicker.
+    ImGui::EndFrame();
 }
 
 bool glfwGetMonitorWithMouseCursor(GLFWmonitor** monitor, GLFWwindow* window)

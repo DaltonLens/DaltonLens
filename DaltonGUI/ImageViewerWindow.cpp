@@ -239,6 +239,9 @@ bool ImageViewerWindow::initialize (GLFWwindow* parentWindow, ImageViewerControl
     
     // This leads to issues with the window going to the back after a workspace switch.
     // setWindowFlagsToAlwaysShowOnActiveDesktop(impl->imguiGlfwWindow.glfwWindow());
+
+    // The image shows up on top of the area that was grabbed, so it has to appear in place.
+    disableWindowAnimations(impl->imguiGlfwWindow.glfwWindow());
     
     impl->filterProcessor.initializeGL();
     impl->filters.daltonize.initializeGL();

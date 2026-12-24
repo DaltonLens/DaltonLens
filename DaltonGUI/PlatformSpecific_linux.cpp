@@ -393,6 +393,10 @@ dl::Point getMouseCursor()
 
 
 
+void disableWindowAnimations(GLFWwindow* window)
+{
+}
+
 void setWindowFlagsToAlwaysShowOnActiveDesktop(GLFWwindow* window)
 {
     Display* display = glfwGetX11Display();

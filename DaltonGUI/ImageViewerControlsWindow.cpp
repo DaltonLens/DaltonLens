@@ -131,6 +131,9 @@ bool ImageViewerControlsWindow::initialize (GLFWwindow* parentWindow, ImageViewe
 
     // This leads to issues with the window going to the back after a workspace switch.
     // setWindowFlagsToAlwaysShowOnActiveDesktop(impl->imguiGlfwWindow.glfwWindow());
+
+    // Appear at the same time as the image window, which is not animated.
+    disableWindowAnimations(impl->imguiGlfwWindow.glfwWindow());
     
     // This is tricky, but with GLFW windows we can't have multiple windows waiting for
     // vsync or we'll end up with the framerate being 60 / numberOfWindows. So we'll
